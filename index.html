@@ -173,16 +173,17 @@ section > .wrap{position:relative;z-index:1}
 
 /* headline highlight sweep */
 .hl-sweep{
-  font-style:normal;position:relative;
-  padding:0 .08em;border-radius:5px;
-  background-image:linear-gradient(104deg, color-mix(in srgb,var(--lime) 85%, transparent), color-mix(in srgb,var(--lime-deep) 75%, transparent));
-  background-repeat:no-repeat;background-position:left center;background-size:100% 42%;
+  font-style:normal;position:relative;z-index:0;
+  background-image:linear-gradient(104deg, var(--lime), var(--lime-deep));
+  background-repeat:no-repeat;background-position:left 88%;background-size:100% .14em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
-.hl-sweep em{font-style:normal;font-weight:700;color:var(--forest)}
+/* keep the glyphs on top; the stroke sits on the layer beneath the text */
+.hl-sweep em,.hl-sweep{position:relative;}
+.hl-sweep em{font-style:normal;font-weight:700;color:var(--forest);z-index:1}
 @media (prefers-reduced-motion:no-preference){
-  .reveal .hl-sweep{background-size:0% 42%}
-  .reveal.on .hl-sweep{background-size:100% 42%;transition:background-size 1s var(--ease) .5s}
+  .reveal .hl-sweep{background-size:0% .14em}
+  .reveal.on .hl-sweep{background-size:100% .14em;transition:background-size 1s var(--ease) .5s}
 }
 
 .checks{list-style:none;margin:26px auto 32px;padding:0;display:grid;gap:15px;max-width:38em;text-align:left}
