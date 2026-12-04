@@ -1127,7 +1127,19 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
   var done = document.getElementById('apptDone');
   if(!form || !done) return;
   var dateInput = document.getElementById('f-date');
-  if(dateInput){ dateInput.min = new Date().toISOString().slice(0,10); }
+  if(dateInput){
+    var t = new Date();
+    dateInput.min = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+    /* clinic is open Mon-Fri only: reject weekends (native date pickers can't grey them out) */
+    var checkDay = function(){
+      var v = dateInput.value, bad = false;
+      if(v){ var d = new Date(v + 'T00:00:00').getDay(); bad = (d === 0 || d === 6); }
+      dateInput.setCustomValidity(bad ? 'We are open Mon-Fri. Please pick a weekday.' : '');
+      if(bad){ dateInput.reportValidity(); }
+    };
+    dateInput.addEventListener('change', checkDay);
+    dateInput.addEventListener('input', function(){ dateInput.setCustomValidity(''); });
+  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     if(!form.reportValidity()) return;
