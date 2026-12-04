@@ -427,12 +427,27 @@ section > .wrap{position:relative;z-index:1}
 .cred-body p{margin:5px 0 0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
 
 /* ================= TESTIMONIALS ================= */
-.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.q-feature{grid-column:span 2}
 @media(max-width:980px){.quotes{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.quotes{grid-template-columns:1fr}}
-.quotes .card{justify-content:flex-start}
-.quotes .card p{font-style:italic;color:var(--ink);font-size:1rem}
-.quotes .card .tag{color:var(--moss)}
+@media(max-width:640px){.quotes{grid-template-columns:1fr}.q-feature{grid-column:auto}}
+.quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 26px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);position:relative}
+.quote:nth-child(even){transform:rotate(.35deg)}
+.quote:nth-child(3n){transform:rotate(-.35deg)}
+.quote::before{content:"\201C";position:absolute;top:2px;left:18px;font-family:"Fraunces",Georgia,serif;font-size:4.2rem;line-height:1;color:var(--sage)}
+.quote blockquote{margin:22px 0 14px;padding:0;border:0}
+.quote blockquote p{margin:0;font-family:"Fraunces",Georgia,serif;font-size:1.12rem;line-height:1.5;font-weight:500;color:var(--ink)}
+.quote figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px dashed var(--line);padding-top:12px}
+.quote .who{font-style:normal;font-weight:600;font-size:.92rem;color:var(--forest)}
+.quote .who:empty{display:none}
+.quote .ctx{font-size:.78rem;color:var(--ink-soft)}
+.q-feature{background:var(--forest);border-color:var(--forest)}
+.q-feature::before{color:var(--lime)}
+.q-feature blockquote p{color:#f7faee;font-size:1.55rem;max-width:26em}
+.q-feature figcaption{border-top-color:rgba(255,255,255,.25)}
+.q-feature .who{color:var(--lime)}
+.q-feature .ctx{color:#d6e4c0}
+@media(prefers-reduced-motion:reduce){.quote{transform:none!important}}
 
 /* ================= CHAT BAND ================= */
 .chat-band{background:linear-gradient(160deg, color-mix(in srgb,var(--sage) 26%, var(--paper)), color-mix(in srgb,var(--lime) 15%, var(--paper)))}
@@ -612,7 +627,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
       <p class="sub reveal">Weight loss, better health, a health concern or staying consistent: we build your nutrition around your real life, not a generic diet chart.</p>
       <ul class="checks reveal">
         <li><b>No more copy-paste diet charts.</b> Your nutrition is built around your health, lifestyle, food preferences and goals.</li>
-        <li><b>No separate diet food.</b> Your normal home food is adapted into meals that fit your routine.</li>
+        <li><b>No separate diet food.</b> Your normal home food is adapted into meals that fix your routine.</li>
         <li><b>No relying on willpower alone.</b> Your coach checks your meals, gives feedback and helps you get back on track.</li>
       </ul>
       <a class="btn reveal" href="#book">Book My Consultation →</a>
@@ -635,7 +650,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     </div>
     <div class="grid cards-4" style="margin-top:40px">
       <div class="card qcard reveal"><span class="tag">Weight Loss</span><h3>Why won't the weight come off?</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>You've tried diets, eating less and starting again. You just want something that finally fits your life.</p></div></div>
-      <div class="card qcard reveal"><span class="tag">PCOS / Hormonal Health</span><h3>Why does my body feel so unpredictable?</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>Your periods, weight or energy keep changing, and you still don't know what works for you.</p></div></div>
+      <div class="card qcard reveal"><span class="tag">PMOS / Hormonal Health</span><h3>Why does my body feel so unpredictable?</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>Your periods, weight or energy keep changing, and you still don't know what works for you.</p></div></div>
       <div class="card qcard reveal"><span class="tag">Thyroid</span><h3>Why are my thyroid numbers still worrying me?</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>You don't know what to change or what actually matters. You want nutrition that makes sense for your health and your life.</p></div></div>
       <div class="card qcard reveal"><span class="tag">Diabetes / Blood Sugar</span><h3>I'm doing everything I'm told, but my numbers still worry me.</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>You want a clear food plan you can actually follow.</p></div></div>
       <div class="card qcard reveal"><span class="tag">Gut / Digestive Health</span><h3>Can I eat this without regretting it later?</h3><span class="qcard-hint" aria-hidden="true">Read more <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><div class="qcard-detail"><p>Bloating, discomfort and unpredictable digestion make food, restaurants and travel stressful.</p></div></div>
@@ -654,7 +669,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
   <div class="wrap case-split">
     <div class="case-intro">
       <h2 class="reveal">They Were Once Where You Are Today.</h2>
-      <p class="reveal">Different health challenges, lifestyles and goals. For many, medical conditions had become part of everyday life.</p>
+      <p class="reveal">Different health challenges, lifestyles and goals. For many, medical conditions has become part of everyday life.</p>
       <p class="reveal">With a personalised nutrition plan built around their health needs and lifestyle, they found a way forward without guesswork. Because better health starts with understanding what your body needs.</p>
       <a class="btn reveal" href="#book">Book My Consultation →</a>
     </div>
@@ -688,7 +703,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
         </div>
         <div class="case-person">
           <span class="u-ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.9c1.16 0 2.1.94 2.1 2.1s-.94 2.1-2.1 2.1S9.9 9.16 9.9 8s.94-2.1 2.1-2.1m0 9.1c2.97 0 6.1 1.46 6.1 2.1v1H5.9v-1c0-.64 3.13-2.1 6.1-2.1M12 4C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></span>
-          <b class="case-name">Preneetha</b>
+          <b class="case-name">Padma Priya</b>
           <span class="case-dot" aria-hidden="true">•</span>
           <span class="case-meta">After years of bloating and unpredictable digestion.</span>
         </div>
@@ -706,7 +721,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
         </div>
         <div class="case-person">
           <span class="u-ico"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.9c1.16 0 2.1.94 2.1 2.1s-.94 2.1-2.1 2.1S9.9 9.16 9.9 8s.94-2.1 2.1-2.1m0 9.1c2.97 0 6.1 1.46 6.1 2.1v1H5.9v-1c0-.64 3.13-2.1 6.1-2.1M12 4C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/></svg></span>
-          <b class="case-name">Padma Priya</b>
+          <b class="case-name">Preneetha</b>
           <span class="case-dot" aria-hidden="true">•</span>
           <span class="case-meta">In 4 months, after stress-eating had taken over.</span>
         </div>
@@ -797,17 +812,45 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
 <section class="alt">
   <div class="wrap">
     <div class="center">
-      <h2 class="reveal">Don't Take Our Word For It. Hear It From Them.</h2>
+      <div class="eyebrow reveal">In their own words</div>
+      <h2 class="reveal">What Changes When Food Fits Your Life</h2>
     </div>
+    <!-- TESTIMONIAL SLOTS: fill each empty <cite class="who"></cite> with the client's
+         real first name + city, e.g. <cite class="who">Padma, Chennai</cite>.
+         Empty slots stay hidden. Only use quotes the client has approved. -->
     <div class="quotes" style="margin-top:40px">
-      <div class="card reveal"><span class="tag">Busy Professional</span><p>"I don't have time for complicated diets, and I didn't need one."</p></div>
-      <div class="card reveal"><span class="tag">Always Travelling</span><p>"I can still follow my plan while travelling."</p></div>
-      <div class="card reveal"><span class="tag">Eating Out</span><p>"I didn't have to stop eating outside."</p></div>
-      <div class="card reveal"><span class="tag">Can't Stay Consistent</span><p>"Someone actually helps me get back on track."</p></div>
-      <div class="card reveal"><span class="tag">Multiple Health Concerns</span><p>"They looked at the whole picture, not just my weight."</p></div>
-      <div class="card reveal"><span class="tag">Food Intolerances / Gut</span><p>"My food was adapted to what my body could handle."</p></div>
-      <div class="card reveal"><span class="tag">Hates Restrictive Diets</span><p>"I can eat normal food without feeling deprived."</p></div>
-      <div class="card reveal"><span class="tag">Long-Term Sustainability</span><p>"I learned how to make this part of my life."</p></div>
+      <figure class="quote reveal q-feature">
+        <blockquote><p>They looked at the whole picture, not just my weight.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Multiple Health Concerns</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I don’t have time for complicated diets, and I didn’t need one.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Busy Professional</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I can still follow my plan while travelling.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Always Travelling</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I didn’t have to stop eating outside.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Eating Out</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>Someone actually helps me get back on track.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Can’t Stay Consistent</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>My food was adapted to what my body could handle.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Food Intolerances / Gut</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I can eat normal food without feeling deprived.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Hates Restrictive Diets</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I learned how to make this part of my life.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Long-Term Sustainability</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -842,7 +885,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
       <p class="reveal" style="color:var(--ink-soft);max-width:30em">Tell us a little about yourself and pick a time. Your first consultation is where we understand your health, food and routine, before anything is prescribed.</p>
       <div class="book-info" style="margin-top:28px">
         <div class="fact reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><div><b>In-clinic · Chennai</b><p>38/131, Sterling Road, 3rd Cross St, Nungambakkam. Or join online from anywhere.</p></div></div>
-        <div class="fact reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.2 14.2L11 13V7h1.5v5.25l4.5 2.67-.8 1.28z"/></svg></div><div><b>Mon-Sat, 9:00am to 5:00pm IST</b><p>We'll confirm your slot on WhatsApp within a few hours.</p></div></div>
+        <div class="fact reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.2 14.2L11 13V7h1.5v5.25l4.5 2.67-.8 1.28z"/></svg></div><div><b>Mon-Fri, 9:00am to 5:00pm IST</b><p>We'll confirm your slot on WhatsApp within a few hours.</p></div></div>
         <div class="fact reveal"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div><div><b>Have blood reports?</b><p>Keep them handy. We review them during your consultation. No reports yet? We'll guide you on what to check.</p></div></div>
       </div>
     </div>
@@ -865,7 +908,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
           <label id="goal-label">What brings you here? <em>*</em></label>
           <div class="goal-chips" role="group" aria-labelledby="goal-label">
             <label><input type="radio" name="goal" value="Weight loss" required><span>Weight loss</span></label>
-            <label><input type="radio" name="goal" value="PCOS / hormonal"><span>PCOS / hormonal</span></label>
+            <label><input type="radio" name="goal" value="PMOS / hormonal"><span>PMOS / hormonal</span></label>
             <label><input type="radio" name="goal" value="Thyroid"><span>Thyroid</span></label>
             <label><input type="radio" name="goal" value="Diabetes / blood sugar"><span>Diabetes / blood sugar</span></label>
             <label><input type="radio" name="goal" value="Gut health"><span>Gut health</span></label>
@@ -907,7 +950,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     <div class="form-card form-done" id="apptDone" hidden role="status" aria-live="polite">
       <div class="mark">✓</div>
       <h3 id="doneTitle">Request received</h3>
-      <p id="doneMsg">Thanks! Varsha's team will confirm your slot on WhatsApp within a few hours, Mon-Sat 9am-5pm IST.</p>
+      <p id="doneMsg">Thanks! Varsha's team will confirm your slot on WhatsApp within a few hours, Mon-Fri 9am-5pm IST.</p>
       <a class="chat-cta" href="https://wa.me/919840521650" target="_blank" rel="noopener" style="margin-top:8px">Chat on WhatsApp</a>
     </div>
     </div>
@@ -1084,7 +1127,19 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
   var done = document.getElementById('apptDone');
   if(!form || !done) return;
   var dateInput = document.getElementById('f-date');
-  if(dateInput){ dateInput.min = new Date().toISOString().slice(0,10); }
+  if(dateInput){
+    var t = new Date();
+    dateInput.min = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+    /* clinic is open Mon-Fri only: reject weekends (native date pickers can't grey them out) */
+    var checkDay = function(){
+      var v = dateInput.value, bad = false;
+      if(v){ var d = new Date(v + 'T00:00:00').getDay(); bad = (d === 0 || d === 6); }
+      dateInput.setCustomValidity(bad ? 'We are open Mon-Fri. Please pick a weekday.' : '');
+      if(bad){ dateInput.reportValidity(); }
+    };
+    dateInput.addEventListener('change', checkDay);
+    dateInput.addEventListener('input', function(){ dateInput.setCustomValidity(''); });
+  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     if(!form.reportValidity()) return;
@@ -1094,7 +1149,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     var msg = document.getElementById('doneMsg');
     if(msg) msg.textContent = 'Thanks' + (name ? ', ' + name : '') + '! We’ll confirm your ' +
       (mode === 'Online' ? 'online consultation' : 'in-clinic consultation') +
-      ' on WhatsApp within a few hours, Mon-Sat 9am-5pm IST.';
+      ' on WhatsApp within a few hours, Mon-Fri 9am-5pm IST.';
     form.hidden = true;
     done.hidden = false;
     done.scrollIntoView({behavior: noMotion ? 'auto' : 'smooth', block:'center'});
