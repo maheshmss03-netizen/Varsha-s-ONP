@@ -427,12 +427,27 @@ section > .wrap{position:relative;z-index:1}
 .cred-body p{margin:5px 0 0;color:var(--ink-soft);font-size:.9rem;line-height:1.5}
 
 /* ================= TESTIMONIALS ================= */
-.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.q-feature{grid-column:span 2}
 @media(max-width:980px){.quotes{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.quotes{grid-template-columns:1fr}}
-.quotes .card{justify-content:flex-start}
-.quotes .card p{font-style:italic;color:var(--ink);font-size:1rem}
-.quotes .card .tag{color:var(--moss)}
+@media(max-width:640px){.quotes{grid-template-columns:1fr}.q-feature{grid-column:auto}}
+.quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 26px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);position:relative}
+.quote:nth-child(even){transform:rotate(.35deg)}
+.quote:nth-child(3n){transform:rotate(-.35deg)}
+.quote::before{content:"\201C";position:absolute;top:2px;left:18px;font-family:"Fraunces",Georgia,serif;font-size:4.2rem;line-height:1;color:var(--sage)}
+.quote blockquote{margin:22px 0 14px;padding:0;border:0}
+.quote blockquote p{margin:0;font-family:"Fraunces",Georgia,serif;font-size:1.12rem;line-height:1.5;font-weight:500;color:var(--ink)}
+.quote figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;border-top:1px dashed var(--line);padding-top:12px}
+.quote .who{font-style:normal;font-weight:600;font-size:.92rem;color:var(--forest)}
+.quote .who:empty{display:none}
+.quote .ctx{font-size:.78rem;color:var(--ink-soft)}
+.q-feature{background:var(--forest);border-color:var(--forest)}
+.q-feature::before{color:var(--lime)}
+.q-feature blockquote p{color:#f7faee;font-size:1.55rem;max-width:26em}
+.q-feature figcaption{border-top-color:rgba(255,255,255,.25)}
+.q-feature .who{color:var(--lime)}
+.q-feature .ctx{color:#d6e4c0}
+@media(prefers-reduced-motion:reduce){.quote{transform:none!important}}
 
 /* ================= CHAT BAND ================= */
 .chat-band{background:linear-gradient(160deg, color-mix(in srgb,var(--sage) 26%, var(--paper)), color-mix(in srgb,var(--lime) 15%, var(--paper)))}
@@ -797,17 +812,45 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
 <section class="alt">
   <div class="wrap">
     <div class="center">
-      <h2 class="reveal">Don't Take Our Word For It. Hear It From Them.</h2>
+      <div class="eyebrow reveal">In their own words</div>
+      <h2 class="reveal">What Changes When Food Fits Your Life</h2>
     </div>
+    <!-- TESTIMONIAL SLOTS: fill each empty <cite class="who"></cite> with the client's
+         real first name + city, e.g. <cite class="who">Padma, Chennai</cite>.
+         Empty slots stay hidden. Only use quotes the client has approved. -->
     <div class="quotes" style="margin-top:40px">
-      <div class="card reveal"><span class="tag">Busy Professional</span><p>"I don't have time for complicated diets, and I didn't need one."</p></div>
-      <div class="card reveal"><span class="tag">Always Travelling</span><p>"I can still follow my plan while travelling."</p></div>
-      <div class="card reveal"><span class="tag">Eating Out</span><p>"I didn't have to stop eating outside."</p></div>
-      <div class="card reveal"><span class="tag">Can't Stay Consistent</span><p>"Someone actually helps me get back on track."</p></div>
-      <div class="card reveal"><span class="tag">Multiple Health Concerns</span><p>"They looked at the whole picture, not just my weight."</p></div>
-      <div class="card reveal"><span class="tag">Food Intolerances / Gut</span><p>"My food was adapted to what my body could handle."</p></div>
-      <div class="card reveal"><span class="tag">Hates Restrictive Diets</span><p>"I can eat normal food without feeling deprived."</p></div>
-      <div class="card reveal"><span class="tag">Long-Term Sustainability</span><p>"I learned how to make this part of my life."</p></div>
+      <figure class="quote reveal q-feature">
+        <blockquote><p>They looked at the whole picture, not just my weight.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Multiple Health Concerns</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I don’t have time for complicated diets, and I didn’t need one.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Busy Professional</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I can still follow my plan while travelling.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Always Travelling</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I didn’t have to stop eating outside.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Eating Out</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>Someone actually helps me get back on track.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Can’t Stay Consistent</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>My food was adapted to what my body could handle.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Food Intolerances / Gut</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I can eat normal food without feeling deprived.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Hates Restrictive Diets</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>I learned how to make this part of my life.</p></blockquote>
+        <figcaption><cite class="who"></cite><span class="ctx">Long-Term Sustainability</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
