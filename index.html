@@ -944,14 +944,14 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
       </div>
       <div class="form-foot">
         <button class="btn" type="submit">Book My Consultation →</button>
-        <p class="note">We'll only use your details to confirm this appointment. No spam, no pushy follow-ups.</p>
+        <p class="note">Your details are sent as a WhatsApp message to Varsha's team, only to confirm this appointment. No spam, no pushy follow-ups.</p>
       </div>
     </form>
     <div class="form-card form-done" id="apptDone" hidden role="status" aria-live="polite">
       <div class="mark">✓</div>
       <h3 id="doneTitle">Request received</h3>
       <p id="doneMsg">Thanks! Varsha's team will confirm your slot on WhatsApp within a few hours, Mon-Fri 9am-5pm IST.</p>
-      <a class="chat-cta" href="https://wa.me/919840521650" target="_blank" rel="noopener" style="margin-top:8px">Chat on WhatsApp</a>
+      <a class="chat-cta" id="waSend" href="https://wa.me/919840521650" target="_blank" rel="noopener" style="margin-top:8px">Message didn’t open? Open WhatsApp</a>
     </div>
     </div>
   </div>
@@ -1144,12 +1144,34 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     ev.preventDefault();
     if(!form.reportValidity()) return;
     var data = new FormData(form);
-    var name = (data.get('name')||'').toString().trim().split(/\s+/)[0];
-    var mode = data.get('mode');
+    var val = function(k){ return (data.get(k)||'').toString().trim(); };
+    var name = val('name').split(/\s+/)[0];
+    var mode = val('mode');
+    /* build the WhatsApp message from the form */
+    var when = '';
+    if(val('date')){
+      var dd = new Date(val('date') + 'T00:00:00');
+      when = dd.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    }
+    var lines = ["Hi Varsha's ONP, I'd like to book a consultation.", ''];
+    lines.push('Name: ' + val('name'));
+    lines.push('Phone: ' + val('phone'));
+    if(val('email')) lines.push('Email: ' + val('email'));
+    lines.push('Goal: ' + val('goal'));
+    lines.push('Mode: ' + (mode === 'Online' ? 'Online · Video call' : 'In-clinic · Chennai'));
+    if(when) lines.push('Preferred date: ' + when);
+    if(val('time')) lines.push('Preferred time: ' + val('time'));
+    if(val('notes')) lines.push('Notes: ' + val('notes'));
+    var waUrl = 'https://wa.me/919840521650?text=' + encodeURIComponent(lines.join('\n'));
+    var waLink = document.getElementById('waSend');
+    if(waLink) waLink.href = waUrl;
     var msg = document.getElementById('doneMsg');
-    if(msg) msg.textContent = 'Thanks' + (name ? ', ' + name : '') + '! We’ll confirm your ' +
+    if(msg) msg.textContent = 'Thanks' + (name ? ', ' + name : '') + '! Please send the WhatsApp message that just opened and we’ll confirm your ' +
       (mode === 'Online' ? 'online consultation' : 'in-clinic consultation') +
-      ' on WhatsApp within a few hours, Mon-Fri 9am-5pm IST.';
+      ' within a few hours, Mon-Fri 9am-5pm IST.';
+    var title = document.getElementById('doneTitle');
+    if(title) title.textContent = 'One last step';
+    window.open(waUrl, '_blank', 'noopener');
     form.hidden = true;
     done.hidden = false;
     done.scrollIntoView({behavior: noMotion ? 'auto' : 'smooth', block:'center'});
