@@ -918,13 +918,6 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
             <label><input type="radio" name="goal" value="Consistency"><span>Consistency</span></label>
           </div>
         </div>
-        <div class="field full">
-          <label id="mode-label">Consultation mode</label>
-          <div class="seg" role="group" aria-labelledby="mode-label">
-            <label><input type="radio" name="mode" value="In-clinic" checked><span>In-clinic · Chennai</span></label>
-            <label><input type="radio" name="mode" value="Online"><span>Online · Video call</span></label>
-          </div>
-        </div>
         <div class="field">
           <label for="f-date">Preferred date</label>
           <input id="f-date" name="date" type="date">
@@ -1147,7 +1140,6 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     var data = new FormData(form);
     var val = function(k){ return (data.get(k)||'').toString().trim(); };
     var name = val('name').split(/\s+/)[0];
-    var mode = val('mode');
     /* build the WhatsApp message from the form */
     var when = '';
     if(val('date')){
@@ -1159,7 +1151,6 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     lines.push('Phone: ' + val('phone'));
     if(val('email')) lines.push('Email: ' + val('email'));
     lines.push('Goal: ' + val('goal'));
-    lines.push('Mode: ' + (mode === 'Online' ? 'Online · Video call' : 'In-clinic · Chennai'));
     if(when) lines.push('Preferred date: ' + when);
     if(val('time')) lines.push('Preferred time: ' + val('time'));
     if(val('notes')) lines.push('Notes: ' + val('notes'));
@@ -1167,9 +1158,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     var waLink = document.getElementById('waSend');
     if(waLink) waLink.href = waUrl;
     var msg = document.getElementById('doneMsg');
-    if(msg) msg.textContent = 'Thanks' + (name ? ', ' + name : '') + '! Please send the WhatsApp message that just opened and we’ll confirm your ' +
-      (mode === 'Online' ? 'online consultation' : 'in-clinic consultation') +
-      ' within a few hours, Mon-Fri 9am-5pm IST.';
+    if(msg) msg.textContent = 'Thanks' + (name ? ', ' + name : '') + '! Please send the WhatsApp message that just opened and we’ll confirm your consultation within a few hours, Mon-Fri 9am-5pm IST.';
     var title = document.getElementById('doneTitle');
     if(title) title.textContent = 'One last step';
     /* save the enquiry to the clinic's Google Sheet + email (see lead-capture/README.md).
@@ -1182,7 +1171,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
           headers:{'Content-Type':'text/plain;charset=utf-8'},
           body: JSON.stringify({
             name:val('name'), phone:val('phone'), email:val('email'), goal:val('goal'),
-            mode:mode, date:val('date'), time:val('time'), notes:val('notes'),
+            date:val('date'), time:val('time'), notes:val('notes'),
             page: location.href
           })
         });
