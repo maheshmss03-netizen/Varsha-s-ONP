@@ -551,6 +551,9 @@ details p{color:var(--ink-soft);margin:0 0 18px;max-width:60ch}
 }
 .goal-chips span:hover{border-color:var(--moss);transform:translateY(-2px)}
 .goal-chips input:checked + span{background:linear-gradient(140deg,var(--sage),var(--lime-deep));border-color:var(--lime-deep);color:var(--chip-on-fg)}
+.goal-other{margin-top:12px}
+.goal-other input{width:100%}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .goal-chips input:focus-visible + span{outline:3px solid var(--moss);outline-offset:2px}
 .form-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
 .form-foot .note{font-size:.8rem;color:var(--ink-soft);max-width:26em}
@@ -909,6 +912,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
           <label id="goal-label">What brings you here? <em>*</em></label>
           <div class="goal-chips" role="group" aria-labelledby="goal-label">
             <label><input type="radio" name="goal" value="Weight loss" required><span>Weight loss</span></label>
+            <label><input type="radio" name="goal" value="Weight gain"><span>Weight gain</span></label>
             <label><input type="radio" name="goal" value="PMOS / hormonal"><span>PMOS / hormonal</span></label>
             <label><input type="radio" name="goal" value="Thyroid"><span>Thyroid</span></label>
             <label><input type="radio" name="goal" value="Diabetes / blood sugar"><span>Diabetes / blood sugar</span></label>
@@ -916,6 +920,11 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
             <label><input type="radio" name="goal" value="Chronic condition"><span>Chronic condition</span></label>
             <label><input type="radio" name="goal" value="Health reports"><span>Health reports</span></label>
             <label><input type="radio" name="goal" value="Consistency"><span>Consistency</span></label>
+            <label><input type="radio" name="goal" value="Other"><span>Other</span></label>
+          </div>
+          <div class="goal-other" id="goalOtherWrap" hidden>
+            <label for="f-goal-other" class="sr-only">Tell us what brings you here</label>
+            <input id="f-goal-other" name="goalOther" type="text" maxlength="80" placeholder="Type your category, e.g. cholesterol, joint pain" autocomplete="off">
           </div>
         </div>
         <div class="field">
@@ -1118,6 +1127,21 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
 
   /* ---- appointment form ---- */
   var form = document.getElementById('apptForm');
+  /* "Other" goal: show a text box and make it required */
+  var otherWrap = document.getElementById('goalOtherWrap');
+  var otherInput = document.getElementById('f-goal-other');
+  if(form && otherWrap && otherInput){
+    form.querySelectorAll('input[name="goal"]').forEach(function(r){
+      r.addEventListener('change', function(){
+        var on = (r.value === 'Other' && r.checked);
+        if(r.checked){
+          otherWrap.hidden = !on;
+          otherInput.required = on;
+          if(on){ otherInput.focus(); } else { otherInput.value = ''; }
+        }
+      });
+    });
+  }
   var done = document.getElementById('apptDone');
   if(!form || !done) return;
   var dateInput = document.getElementById('f-date');
@@ -1139,6 +1163,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     if(!form.reportValidity()) return;
     var data = new FormData(form);
     var val = function(k){ return (data.get(k)||'').toString().trim(); };
+    var goal = val('goal') === 'Other' ? ('Other: ' + val('goalOther')) : val('goal');
     var name = val('name').split(/\s+/)[0];
     /* build the WhatsApp message from the form */
     var when = '';
@@ -1150,7 +1175,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
     lines.push('Name: ' + val('name'));
     lines.push('Phone: ' + val('phone'));
     if(val('email')) lines.push('Email: ' + val('email'));
-    lines.push('Goal: ' + val('goal'));
+    lines.push('Goal: ' + goal);
     if(when) lines.push('Preferred date: ' + when);
     if(val('time')) lines.push('Preferred time: ' + val('time'));
     if(val('notes')) lines.push('Notes: ' + val('notes'));
@@ -1170,7 +1195,7 @@ footer.site .legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--l
           method:'POST', mode:'no-cors', keepalive:true,
           headers:{'Content-Type':'text/plain;charset=utf-8'},
           body: JSON.stringify({
-            name:val('name'), phone:val('phone'), email:val('email'), goal:val('goal'),
+            name:val('name'), phone:val('phone'), email:val('email'), goal:goal,
             date:val('date'), time:val('time'), notes:val('notes'),
             page: location.href
           })
